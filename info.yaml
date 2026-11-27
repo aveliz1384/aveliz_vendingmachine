@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Vending Machine Control"      # Project title
-  author:       "Alexander Sactic / Amilcar Veliz""      # Your name
+  author:       "Alexander Sactic / Amilcar Veliz"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Control de 3 motores a pasos según sensores y color"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc

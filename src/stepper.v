@@ -1,6 +1,4 @@
-module stepper #(
-    parameter PASOS_POR_VUELTA = 200
-)(
+module stepper(
     input clk, rst, inicio, dir_entrada,
     input [15:0] pasos,
     input [31:0] velocidad,

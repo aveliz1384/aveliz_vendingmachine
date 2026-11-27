@@ -62,20 +62,20 @@ module tt_um_aveliz_vendingmachine (
         .led            (led)
     );
 
-    stepper #(.PASOS_POR_VUELTA(PASOS_POR_VUELTA)) u_motor1 (
+    stepper u_motor1 (
         .clk(clk), .rst(rst_n), .inicio(inicio1), .dir_entrada(dir_entrada),
         .pasos(PASOS_2_VUELTAS), .velocidad(VELOCIDAD),
         .pasos_motor(paso_pin1), .dir_salida(dir_pin1), .ocupado(ocupado1)
 
     );
 
-    stepper #(.PASOS_POR_VUELTA(PASOS_POR_VUELTA)) u_motor2 (
+    stepper u_motor2 (
         .clk(clk), .rst(rst_n), .inicio(inicio2), .dir_entrada(dir_entrada),
         .pasos(PASOS_2_VUELTAS), .velocidad(VELOCIDAD),
         .pasos_motor(paso_pin2), .dir_salida(dir_pin2), .ocupado(ocupado2)
     );
 
-    stepper #(.PASOS_POR_VUELTA(PASOS_POR_VUELTA)) u_motor3 (
+    stepper u_motor3 (
         .clk(clk), .rst(rst_n), .inicio(inicio3), .dir_entrada(dir_entrada),
         .pasos(PASOS_2_VUELTAS), .velocidad(VELOCIDAD),
         .pasos_motor(paso_pin3), .dir_salida(dir_pin3), .ocupado(ocupado3)

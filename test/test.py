@@ -34,8 +34,8 @@ def get_outputs(dut):
 
 
 async def reset(dut):
-    # cocotb 1.x: Clock(dut.clk, 100, units="ns") ; cocotb 2.x: unit="ns"
-    cocotb.start_soon(Clock(dut.clk, 100, unit="ns").start())
+    # cocotb 1.x: Clock(dut.clk, 10, units="ns") ; cocotb 2.x: unit="ns"
+    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
     dut.ena.value = 1
     dut.uio_in.value = 0
     set_inputs(dut)

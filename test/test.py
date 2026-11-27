@@ -54,10 +54,10 @@ async def disparar(dut, color, direc):
     set_inputs(dut, s_in=0, color=color, direc=direc)
 
 
-async def pulso_salida(dut, color=0, direc=0):
-    set_inputs(dut, s_out=1, color=color, direc=direc)
+async def pulso_salida(dut, color=0, direc=0, s_in=0):
+    set_inputs(dut, s_in=s_in, s_out=1, color=color, direc=direc)
     await ClockCycles(dut.clk, 1)
-    set_inputs(dut, s_out=0, color=color, direc=direc)
+    set_inputs(dut, s_in=s_in, s_out=0, color=color, direc=direc)
     await ClockCycles(dut.clk, 2)
 
 
@@ -160,10 +160,10 @@ async def test_led_y_vuelta_a_espera(dut):
 async def test_sensor_entrada_sostenido_no_redispara(dut):
     """Con sensor_entrada fijo en 1 solo cuenta el flanco inicial."""
     await reset(dut)
-    set_inputs(dut, s_in=1, color=0b11)     # sin motor, solo mueve la FSM
-    await ClockCycles(dut.clk, 3)           # ESPERA -> INICIO -> EXITO
-    await pulso_salida(dut, color=0b11)     # EXITO -> ESPERA (s_in sigue en 1)
-    set_inputs(dut, s_in=1, color=0b00)     # sin flanco: no debe haber disparo
+    set_inputs(dut, s_in=1, color=0b11)               # flanco -> INICIO (sin motor)
+    await ClockCycles(dut.clk, 3)                     # ESPERA -> INICIO -> EXITO
+    await pulso_salida(dut, color=0b11, s_in=1)       # EXITO -> ESPERA, s_in sigue en 1
+    set_inputs(dut, s_in=1, color=0b00)               # sin flanco: no debe disparar
     await ClockCycles(dut.clk, 20)
     o = get_outputs(dut)
     assert o["ocupado1"] == 0 and o["paso1"] == 0
